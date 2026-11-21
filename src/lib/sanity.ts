@@ -828,6 +828,7 @@ export async function getCountryHomepage(market: 'ar' | 'mx') {
   return client.fetch(
     `*[_type == "countryHomepage" && _id == $id][0] {
       market, heroHeading, intro,
+      ${COMPARISON_TABLE_FRAGMENT},
       "heroCards": heroCards[] { _key, title, icon, href },
       "heroCasinos": heroCasinos[] { _key, bonusText, url, "bookmaker": bookmaker-> { name, url, indbetalingsbonus, "logoUrl": logo.asset->url, "logoAlt": logo.alt } },
       "body": body[] {

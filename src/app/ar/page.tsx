@@ -1,4 +1,5 @@
 import { HomeTopHero } from '@/components/HomeTopHero'
+import { ComparisonTable } from '@/components/ComparisonTable'
 import { PortableTextRenderer } from '@/components/PortableTextRenderer'
 import { MobileToc } from '@/components/MobileToc'
 import { JsonLd } from '@/components/JsonLd'
@@ -65,6 +66,17 @@ export default async function CaHomePage() {
       <HreflangHead script={hreflangScript} />
       <JsonLd data={jsonLd} />
       <HomeTopHero title={title} intro={intro} casinos={hp?.heroCasinos ?? []} buttons={heroCards} />
+
+      {hp?.showComparisonTable && hp?.comparisonTable && (
+        <div className="section" style={{ paddingBottom: 0 }}>
+          {hp.comparisonTableTitle && (
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(20px, 2.5vw, 28px)', fontWeight: 700, color: 'var(--text)', marginBottom: '20px' }}>
+              {replaceDateVars(hp.comparisonTableTitle)}
+            </h2>
+          )}
+          <ComparisonTable data={hp.comparisonTable} />
+        </div>
+      )}
 
       {hp?.sections?.length > 0 && (
         <HomeSections sections={hp.sections} market="ar" />

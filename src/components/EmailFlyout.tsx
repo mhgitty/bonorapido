@@ -14,15 +14,6 @@ const CONSENT = '+18 | Al suscribirte aceptas nuestros términos y la política 
 const DELAY_MS = 15000
 const DISMISS_KEY = 'br-email-dismissed'
 const SUBSCRIBED_KEY = 'br-email-subscribed'
-const KLAVIYO_REVISION = '2026-04-15'
-
-// Klaviyo public company ID + list ID — public values, safe in the browser.
-// (The private API key must never be used in frontend code.)
-const COMPANY_ID = process.env.NEXT_PUBLIC_KLAVIYO_COMPANY_ID || 'ScwPXH'
-const LISTS: Record<string, string> = {
-  mx: process.env.NEXT_PUBLIC_KLAVIYO_LIST_ID_MX || 'UQFgZL', // "Bonorapido MX"
-}
-
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
 export function EmailFlyout({ market }: { market: 'mx' }) {
@@ -31,17 +22,16 @@ export function EmailFlyout({ market }: { market: 'mx' }) {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<Status>('idle')
   const [errorMsg, setErrorMsg] = useState('')
-  const listId = LISTS[market]
+  const [honeypot, setHoneypot] = useState('')
 
   useEffect(() => {
-    if (!listId) return
     try {
       if (localStorage.getItem(SUBSCRIBED_KEY)) return
       if (sessionStorage.getItem(DISMISS_KEY)) return
     } catch { /* storage blocked — still show */ }
     const t = setTimeout(() => setOpen(true), DELAY_MS)
     return () => clearTimeout(t)
-  }, [listId])
+  }, [])
 
   if (!open || pathname?.startsWith('/studio')) return null
 
@@ -60,21 +50,12 @@ export function EmailFlyout({ market }: { market: 'mx' }) {
     }
     setStatus('loading'); setErrorMsg('')
     try {
-      const res = await fetch(`https://a.klaviyo.com/client/subscriptions?company_id=${COMPANY_ID}`, {
+      const res = await fetch('/api/subscribe/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', revision: KLAVIYO_REVISION },
-        body: JSON.stringify({
-          data: {
-            type: 'subscription',
-            attributes: {
-              custom_source: `Bonorapido ${market.toUpperCase()} – flyout`,
-              profile: { data: { type: 'profile', attributes: { email: value, properties: { market } } } },
-            },
-            relationships: { list: { data: { type: 'list', id: listId } } },
-          },
-        }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: value, market, website: honeypot }),
       })
-      if (res.status === 202 || res.ok) {
+      if (res.ok) {
         setStatus('success')
         try { localStorage.setItem(SUBSCRIBED_KEY, '1') } catch { /* ignore */ }
       } else {
@@ -108,6 +89,8 @@ export function EmailFlyout({ market }: { market: 'mx' }) {
             <span className="rp-kicker">{KICKER}</span>
             <div className="email-flyout-headline">{HEADLINE}</div>
             <form onSubmit={submit} noValidate>
+              {/* Honeypot for bots — hidden from people */}
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} aria-hidden="true" />
               <input
                 className="email-flyout-input"
                 type="email"

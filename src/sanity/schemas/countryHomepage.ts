@@ -1,6 +1,7 @@
 import { defineField, defineType } from 'sanity'
 import { bodyField, introField } from './page'
 import { heroCasinosField, heroCardsField } from './heroTopFields'
+import { comparisonTableFields } from './comparisonTable'
 
 const sectionIntroField = { ...introField, name: 'intro', title: 'Intro text (optional)', description: 'Rich text shown between the section title and the cards.' } as any
 
@@ -197,6 +198,7 @@ export const countryHomepageType = defineType({
     { ...introField, title: 'Intro text', group: 'content' } as any,
     heroCasinosField('content') as any,
     heroCardsField('content') as any,
+    ...comparisonTableFields.map((f) => ({ ...f, group: 'content' })) as any,
     { ...bodyField, group: 'content' } as any,
     // ── Page sections builder ──────────────────────────────────────────────
     defineField({
