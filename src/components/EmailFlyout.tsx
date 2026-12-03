@@ -4,11 +4,13 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 
 // ── Copy (edit freely) ──────────────────────────────────────────────────────
-const KICKER = 'Boletín Bonorapido'
-const HEADLINE = 'Los mejores bonos de México, directo a tu correo'
-const CTA = 'Quiero mis bonos'
-const SUCCESS_TITLE = '¡Listo, ya estás dentro!'
-const SUCCESS_TEXT = 'Te enviaremos los mejores bonos y promociones.'
+const KICKER = '🎁 Regalo de bienvenida'
+const HEADLINE_BIG = '200 GIROS GRATIS'
+const HEADLINE_SUB = 'sin depósito · sin tarjeta'
+const PERKS = ['100% gratis', 'Casinos verificados', 'En 30 segundos']
+const CTA = '¡Quiero mis 200 giros gratis!'
+const SUCCESS_TITLE = '¡Tus giros van en camino! 🎉'
+const SUCCESS_TEXT = 'Revisa tu correo: te enviamos cómo reclamar tus giros gratis.'
 const CONSENT = '+18 | Al suscribirte aceptas nuestros términos y la política de privacidad. Puedes darte de baja cuando quieras.'
 
 const DELAY_MS = 15000
@@ -87,7 +89,11 @@ export function EmailFlyout({ market }: { market: 'mx' }) {
         ) : (
           <>
             <span className="rp-kicker">{KICKER}</span>
-            <div className="email-flyout-headline">{HEADLINE}</div>
+            <div className="email-flyout-big">{HEADLINE_BIG}</div>
+            <div className="email-flyout-sub">{HEADLINE_SUB}</div>
+            <ul className="email-flyout-perks">
+              {PERKS.map((p) => <li key={p}>{p}</li>)}
+            </ul>
             <form onSubmit={submit} noValidate>
               {/* Honeypot for bots — hidden from people */}
               <input type="text" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} aria-hidden="true" />
@@ -102,7 +108,7 @@ export function EmailFlyout({ market }: { market: 'mx' }) {
                 onChange={(e) => { setEmail(e.target.value); if (status === 'error') setStatus('idle') }}
               />
               {status === 'error' && <div className="email-flyout-error">{errorMsg}</div>}
-              <button type="submit" className="email-flyout-btn" disabled={status === 'loading'}>
+              <button type="submit" className="email-flyout-btn email-flyout-btn--pulse" disabled={status === 'loading'}>
                 {status === 'loading' ? 'Enviando…' : CTA}
               </button>
             </form>

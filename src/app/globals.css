@@ -1656,3 +1656,17 @@ a.op-name:hover { color: var(--green); }
   .email-flyout-body { padding: 18px 14px 14px; }
   .email-flyout-headline { font-size: 15.5px; }
 }
+
+/* Flyout: big offer headline */
+.email-flyout-big {
+  font-size: 30px; line-height: 1.05; font-weight: 900; letter-spacing: -0.02em; margin: 4px 22px 2px 0;
+  background: linear-gradient(90deg, #ff9019, #ffd36b); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.email-flyout-sub { font-size: 14px; font-weight: 800; color: var(--text); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 10px; }
+.email-flyout-perks { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 0; margin: 0 0 12px; }
+.email-flyout-perks li { font-size: 12px; color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px; }
+.email-flyout-perks li::before { content: '✓'; color: #2fbf71; font-weight: 900; }
+@keyframes ef-pulse { 0%, 100% { box-shadow: 0 4px 14px rgba(255,144,25,0.3), 0 0 0 0 rgba(255,144,25,0.55); } 70% { box-shadow: 0 4px 14px rgba(255,144,25,0.3), 0 0 0 10px rgba(255,144,25,0); } }
+.email-flyout-btn--pulse { animation: ef-pulse 1.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .email-flyout-btn--pulse { animation: none; } }
+@media (max-width: 520px) { .email-flyout-big { font-size: 26px; } }
